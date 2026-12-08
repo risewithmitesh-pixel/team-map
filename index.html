@@ -116,12 +116,28 @@ if(b.dataset.act=="add")add(id);
 else if(!b.dataset.armed){b.dataset.armed=1;b.textContent="पक्का?";return}
 else Promise.all(desc(id).map(i=>db.doc("members/"+i).delete())).catch(err)});
 function exp(){const a=document.createElement("a");a.href="data:application/json,"+encodeURIComponent(JSON.stringify({meta,members:M}));a.download="team-map-backup.json";a.click()}
+
+const SEED={meta:{m1:"NOV-26",m2:"DEC-26",roA:0,roT:1100,sub:"2ND MONTH GET TEAM 1100 RO SATHE ACHIEVE THAI GAYU CHE 27TH DECEMBER-2026",tbl:[["PERSONAL","5094.6","1444.65"],["ROYALTY POINT","18484.07","5596.57"],["R.O.","1043.04","-"]],title:"SHEETAL & SHAILESH"},
+members:{v:{n:"Vaishali",l:1532,g:2500,a:693.56,p:"",o:1},vd:{n:"Dipti",l:1000,g:1500,a:552.25,p:"v",o:1},vdn:{n:"Nikita",l:468,g:700,a:81.55,p:"vd",o:1},
+b:{n:"Bhavna",l:888.9,g:1000,a:100.2,p:"",o:2},m:{n:"Mitali",l:2615,g:3500,a:1119.83,p:"",o:3},my:{n:"Yamini",l:0,g:250,a:0,p:"m",o:1},
+s:{n:"Sweety",l:1524,g:2500,a:593.9,p:"",o:4},ssh:{n:"Shabana",l:0,g:200,a:0,p:"s",o:1},ssa:{n:"Sahina",l:0,g:200,a:71.1,p:"s",o:2},ssb:{n:"Sabiha",l:173.6,g:250,a:0,p:"s",o:3},
+a:{n:"Ankita Alpesh",l:5032,g:5100,a:987.93,p:"",o:5},ar:{n:"Ramanlal Minaxi",l:2509,g:3100,a:1243.3,p:"a",o:1},ap:{n:"Paresh",l:2502,g:3100,a:0,p:"a",o:2},as:{n:"Sweety",l:123.3,g:500,a:152.95,p:"a",o:3}}};
+function localDb(){const K="teammap_local_v1";let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.members)S=JSON.parse(JSON.stringify(SEED));const subs=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}subs.forEach(f=>f())};
+const sd=id=>({id,exists:true,data:()=>S.meta});
+return{doc(p){const[c,id]=p.split("/");const get=()=>c=="meta"?S.meta:S.members[id];
+return{set:async d=>{if(c=="meta")S.meta=d;else S.members[id]=d;save()},
+update:async d=>{Object.assign(get(),d);save()},
+delete:async()=>{if(c=="members")delete S.members[id];save()},
+onSnapshot(f){subs.push(()=>f(sd("main")));f(sd("main"))}}},
+collection(c){return{onSnapshot(f){const run=()=>f({docs:Object.entries(S.members).map(([id,v])=>({id,data:()=>v}))});subs.push(run);run()}}}}}
 render();
 (async()=>{
-try{db=await claude.use("db")}catch(e){}
+db=localDb();
 if(!db){st("लाइव सिंक चालू नहीं — Claude में लॉगिन करके लिंक खोलें",1);got=true;render();return}
 const tm=setTimeout(()=>st("कनेक्ट होने में समय लग रहा है…",1),10000);
-db.collection("members").onSnapshot(s=>{clearTimeout(tm);M={};s.docs.forEach(d=>M[d.id]=d.data());got=true;st("● लाइव — सबको एक जैसा डेटा दिखेगा");render()},e=>err(e));
+db.collection("members").onSnapshot(s=>{clearTimeout(tm);M={};s.docs.forEach(d=>M[d.id]=d.data());got=true;st("● डेटा इसी फोन/ब्राउज़र में सेव होता है");render()},e=>err(e));
 db.doc("meta/main").onSnapshot(s=>{if(s.exists){meta=s.data();render()}},e=>err(e));
 })();
 </script></body></html>
