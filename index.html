@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Team Mind Map & Progress</title>
+<meta name="claude:search" content="Editable team tree mind map for a network-marketing team with last month VP, new month goal and this month achieved per member, plus total progress bars and a monthly summary table. Edit names and numbers inline, add or delete members.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f3f3;color:#111;font-family:system-ui,Arial,sans-serif}
+.wrap{max-width:1400px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+h1{margin:0;text-align:center;color:#c00;font-size:22px}
+.sub{display:block;width:100%;text-align:center;border:0;border-bottom:1px dashed #bbb;color:#b00;font-weight:700;font-size:15px;margin-top:6px;background:none}
+.legend{display:flex;gap:6px;justify-content:center;margin-top:8px;font-size:11px;font-weight:700}
+.legend span{padding:6px 10px;border-radius:20px;border:1px solid #333}
+.y{background:#ffe600}.b{background:#2aa9ff}.g{background:#7ddc50}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pb{height:22px;background:#e5e5e5;border-radius:11px;overflow:hidden;margin:6px 0}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f90,#4c3);transition:width .4s}
+.big{font-size:26px;font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.row input{width:90px}
+input{font:inherit}
+.scroll{overflow-x:auto;padding-bottom:10px}
+.tree{display:inline-block;min-width:100%;text-align:center;background:#fff}
+.tree ul{display:flex;justify-content:center;padding:20px 0 0;position:relative;margin:0}
+.tree li{list-style:none;text-align:center;position:relative;padding:20px 6px 0}
+.tree li::before,.tree li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #000;width:50%;height:20px}
+.tree li::after{right:auto;left:50%;border-left:2px solid #000}
+.tree li:only-child{padding-top:0}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid #000}
+.tree ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #000;height:20px}
+.tree>ul{padding-top:0}
+.node{display:inline-block;width:150px}
+.name{width:130px;background:#ff6a1a;border:2px solid #222;border-radius:3px;padding:8px 4px;font-weight:800;font-size:12px;text-align:center;text-transform:uppercase;color:#000}
+.ovals{display:flex;justify-content:center;margin-top:4px}
+.ovals input{width:50px;height:34px;border-radius:50%/50%;border:1px solid #333;text-align:center;font-weight:700;font-size:13px;padding:0;color:#000;margin:0 -2px}
+.ovals input.y{background:#ffe600}.ovals input.b{background:#2aa9ff}.ovals input.g{background:#a8f06a}
+.mini{height:6px;background:#ddd;border-radius:3px;margin:5px 8px 0;overflow:hidden}
+.mini i{display:block;height:100%;background:#3b3}
+.acts{font-size:11px;margin-top:3px}
+.acts button{border:0;background:#eee;border-radius:10px;cursor:pointer;margin:0 2px;padding:2px 8px}
+table{border-collapse:collapse;font-weight:700}
+td,th{border:2px solid #222;padding:4px;text-align:center}
+td input{width:100px;text-align:center;font-weight:700;border:0;background:transparent}
+.t1{background:#ff6a1a}.t2{background:#ffe600}.t3{background:#2aa9ff}.t4{background:#b9ff6a}
+.btns button{padding:8px 12px;border-radius:8px;border:1px solid #888;background:#fff;cursor:pointer;margin:3px}
+</style></head><body><div class="wrap">
+
+<div class="card">
+<h1 id="title" contenteditable="true">SHEETAL &amp; SHAILESH</h1>
+<input class="sub" id="subtitle" value="2ND MONTH GET TEAM 1100 RO SATHE ACHIEVE THAI GAYU CHE 27TH DECEMBER-2026">
+<div class="legend"><span class="y">LAST MONTH VP</span><span class="b">NEW MONTH GOAL</span><span class="g">THIS MONTH ACHIEVED</span></div>
+</div>
+
+<div class="prog">
+<div class="card"><b>कुल प्रोग्रेस (Achieved ÷ Goal)</b><div class="big" id="p1t">0%</div><div class="pb"><i id="p1"></i></div><div id="p1s" style="font-size:13px"></div></div>
+<div class="card"><b>RO Target प्रोग्रेस</b><div class="big" id="p2t">0%</div><div class="pb"><i id="p2"></i></div>
+<div class="row">Target: <input type="number" id="roT"> Achieved: <input type="number" id="roA"></div></div>
+<div class="card"><b>Goal पूरा करने वाले मेंबर</b><div class="big" id="p3t">0/0</div><div class="pb"><i id="p3"></i></div><div id="p3s" style="font-size:13px"></div></div>
+</div>
+
+<div class="card"><div class="scroll"><div class="tree" id="tree"></div></div>
+<div class="btns"><button onclick="addTop()">➕ नया मेंबर (ऊपर)</button><button onclick="exp()">⬇ Backup (JSON)</button></div>
+<div id="status" style="font-size:13px;font-weight:700;margin-top:6px">…</div><div style="font-size:12px;color:#555">नाम या नंबर पर टैप करके बदलें। हर बदलाव सबको लाइव दिखता है।</div></div>
+
+<div class="card"><div class="scroll"><table id="tbl"></table></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const num=v=>parseFloat(v)||0;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+let db=null,M={},meta=null,pend=false,got=false;
+function st(t,bad){const e=$("status");e.textContent=t;e.style.color=bad?"#c00":"#080"}
+function kids(p){return Object.entries(M).filter(([k,v])=>(v.p||"")===p).sort((a,b)=>(a[1].o||0)-(b[1].o||0))}
+function li([id,x]){const pc=x.g?Math.min(100,x.a/x.g*100):0,k=kids(id);
+return `<li><div class="node"><input class="name" data-id="${id}" data-f="n" value="${esc(x.n)}">
+<div class="ovals"><input type="number" class="y" data-id="${id}" data-f="l" value="${x.l}"><input type="number" class="b" data-id="${id}" data-f="g" value="${x.g}"><input type="number" class="g" data-id="${id}" data-f="a" value="${x.a}"></div>
+<div class="mini"><i style="width:${pc}%"></i></div>
+<div class="acts"><button data-id="${id}" data-act="add">＋</button><button data-id="${id}" data-act="del">✕</button></div></div>
+${k.length?"<ul>"+k.map(li).join("")+"</ul>":""}</li>`}
+function busy(){const a=document.activeElement;return a&&a.tagName!="BODY"&&(a.closest("#tree")||a.closest("#tbl")||a.id=="subtitle"||a.id=="roT"||a.id=="roA"||a.id=="title")}
+function render(){
+if(busy()){pend=true;stats();return}pend=false;
+const k=kids("");
+$("tree").innerHTML=k.length?"<ul>"+k.map(li).join("")+"</ul>":(got?"<p>अभी कोई मेंबर नहीं है। नीचे से जोड़ें।</p>":"<p>लोड हो रहा है…</p>");
+if(meta){$("title").textContent=meta.title||"";$("subtitle").value=meta.sub||"";$("roT").value=meta.roT||0;$("roA").value=meta.roA||0;
+const t=meta.tbl||[];
+$("tbl").innerHTML=`<tr class="t1"><th>MONTH</th><th><input data-m="m1" value="${esc(meta.m1||"")}"></th><th><input data-m="m2" value="${esc(meta.m2||"")}"></th></tr>`+
+t.map((r,i)=>`<tr class="${["t2","t3","t4"][i]||"t2"}"><td>${esc(r[0])}</td><td><input data-t="${i}.1" value="${esc(r[1])}"></td><td><input data-t="${i}.2" value="${esc(r[2])}"></td></tr>`).join("")}
+stats()}
+function stats(){const a=Object.values(M),G=a.reduce((s,x)=>s+num(x.g),0),A=a.reduce((s,x)=>s+num(x.a),0),
+pc=G?A/G*100:0,rt=meta?num(meta.roT):0,r=rt?num(meta.roA)/rt*100:0,done=a.filter(x=>x.g&&x.a>=x.g).length;
+$("p1t").textContent=pc.toFixed(1)+"%";$("p1").style.width=Math.min(100,pc)+"%";$("p1s").textContent=`Achieved ${A.toFixed(2)} / Goal ${G.toFixed(2)}`;
+$("p2t").textContent=r.toFixed(1)+"%";$("p2").style.width=Math.min(100,r)+"%";
+$("p3t").textContent=done+"/"+a.length;$("p3").style.width=(a.length?done/a.length*100:0)+"%";$("p3s").textContent="जिनका Achieved ≥ Goal";}
+function err(e){st("सेव नहीं हुआ: "+((e&&e.code)||"error")+" (एडिट की अनुमति चाहिए)",1)}
+function mu(o){if(!db)return;db.doc("meta/main").update(o).then(()=>st("✔ सेव हुआ")).catch(err)}
+document.addEventListener("change",e=>{const t=e.target;if(!db)return;
+if(t.dataset.f){const id=t.dataset.id;if(!M[id])return;const v=t.dataset.f=="n"?t.value:num(t.value);
+M[id][t.dataset.f]=v;db.doc("members/"+id).update({[t.dataset.f]:v}).then(()=>st("✔ सेव हुआ")).catch(err)}
+else if(t.dataset.t){const[i,j]=t.dataset.t.split(".");const tb=JSON.parse(JSON.stringify(meta.tbl));tb[i][j]=t.value;meta.tbl=tb;mu({tbl:tb})}
+else if(t.dataset.m)mu({[t.dataset.m]:t.value});
+else if(t.id=="roT")mu({roT:num(t.value)});else if(t.id=="roA")mu({roA:num(t.value)});
+else if(t.id=="subtitle")mu({sub:t.value});
+stats()});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pend)render()},50));
+$("title").addEventListener("blur",()=>{if(meta&&$("title").textContent!=meta.title)mu({title:$("title").textContent})});
+function newId(){return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function add(p){if(!db)return;db.doc("members/"+newId()).set({n:"New Member",l:0,g:0,a:0,p:p,o:Date.now()}).catch(err)}
+function addTop(){add("")}
+function desc(id){let o=[id];kids(id).forEach(([k])=>o=o.concat(desc(k)));return o}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||!db)return;const id=b.dataset.id;
+if(b.dataset.act=="add")add(id);
+else if(!b.dataset.armed){b.dataset.armed=1;b.textContent="पक्का?";return}
+else Promise.all(desc(id).map(i=>db.doc("members/"+i).delete())).catch(err)});
+function exp(){const a=document.createElement("a");a.href="data:application/json,"+encodeURIComponent(JSON.stringify({meta,members:M}));a.download="team-map-backup.json";a.click()}
+render();
+(async()=>{
+try{db=await claude.use("db")}catch(e){}
+if(!db){st("लाइव सिंक चालू नहीं — Claude में लॉगिन करके लिंक खोलें",1);got=true;render();return}
+const tm=setTimeout(()=>st("कनेक्ट होने में समय लग रहा है…",1),10000);
+db.collection("members").onSnapshot(s=>{clearTimeout(tm);M={};s.docs.forEach(d=>M[d.id]=d.data());got=true;st("● लाइव — सबको एक जैसा डेटा दिखेगा");render()},e=>err(e));
+db.doc("meta/main").onSnapshot(s=>{if(s.exists){meta=s.data();render()}},e=>err(e));
+})();
+</script></body></html>
